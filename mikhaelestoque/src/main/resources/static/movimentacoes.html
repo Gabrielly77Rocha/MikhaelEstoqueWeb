@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movimentações - Mikhael Estoque Expedition</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="sistema-container">
+
+    <aside class="menu-lateral">
+        <div class="menu-marca">
+            <h2>MIKHAEL</h2>
+            <p>ESTOQUE EXPEDITION</p>
+        </div>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="clientes.html">Clientes</a>
+            <a href="produtos.html">Produtos</a>
+            <a href="estoque.html">Estoque</a>
+            <a href="movimentacoes.html" class="ativo">Movimentações</a>
+        </nav>
+
+        <a href="index.html" class="sair">Sair</a>
+    </aside>
+
+    <main class="conteudo">
+
+        <h1>Movimentações</h1>
+
+        <section class="formulario-box">
+
+            <h2>Registrar movimentação</h2>
+
+            <form id="formMovimentacao">
+
+                <div class="linha-form">
+
+                    <div class="campo">
+                        <label for="tipoMovimentacao">Tipo</label>
+
+                        <select id="tipoMovimentacao">
+                            <option value="">Selecione</option>
+                            <option value="Entrada">Entrada</option>
+                            <option value="Saída">Saída</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="produtoMovimentacao">Produto</label>
+                        <input type="text" id="produtoMovimentacao">
+                    </div>
+
+                    <div class="campo">
+                        <label for="quantidadeMovimentacao">Quantidade</label>
+                        <input type="number" id="quantidadeMovimentacao">
+                    </div>
+
+                </div>
+
+                <p id="mensagemMovimentacao" class="mensagem"></p>
+
+                <button type="submit" class="botao-padrao">Salvar</button>
+
+            </form>
+
+        </section>
+
+        <section class="secao-tabela">
+
+            <h2>Histórico de movimentações</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tipo</th>
+                        <th>Produto</th>
+                        <th>Quantidade</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tabelaMovimentacoes">
+                    <tr>
+                        <td>Saída</td>
+                        <td>Produto A</td>
+                        <td>10</td>
+                    </tr>
+
+                    <tr>
+                        <td>Entrada</td>
+                        <td>Produto B</td>
+                        <td>20</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>

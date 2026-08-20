@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estoque - Mikhael Estoque Expedition</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="sistema-container">
+
+    <aside class="menu-lateral">
+        <div class="menu-marca">
+            <h2>MIKHAEL</h2>
+            <p>ESTOQUE EXPEDITION</p>
+        </div>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="clientes.html">Clientes</a>
+            <a href="produtos.html">Produtos</a>
+            <a href="estoque.html" class="ativo">Estoque</a>
+            <a href="movimentacoes.html">Movimentações</a>
+        </nav>
+
+        <a href="index.html" class="sair">Sair</a>
+    </aside>
+
+    <main class="conteudo">
+
+        <h1>Estoque</h1>
+
+        <section class="busca-box">
+            <label for="buscarProduto">Buscar produto</label>
+            <input
+                type="text"
+                id="buscarProduto"
+                placeholder="Digite o nome do produto"
+            >
+        </section>
+
+        <section class="secao-tabela">
+
+            <h2>Consulta de estoque</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Produto</th>
+                        <th>Unidade</th>
+                        <th>Quantidade</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tabelaEstoque">
+
+                    <tr>
+                        <td>Guarda Roupa Casal</td>
+                        <td>Un.</td>
+                        <td>12</td>
+                    </tr>
+
+                    <tr>
+                        <td>Mesa de Jantar</td>
+                        <td>Un.</td>
+                        <td>8</td>
+                    </tr>
+
+                    <tr>
+                        <td>Cadeira</td>
+                        <td>Un.</td>
+                        <td>35</td>
+                    </tr>
+
+                    <tr>
+                        <td>Sofá 3 Lugares</td>
+                        <td>Un.</td>
+                        <td>6</td>
+                    </tr>
+
+                    <tr>
+                        <td>Rack para TV</td>
+                        <td>Un.</td>
+                        <td>15</td>
+                    </tr>
+
+                </tbody>
+            </table>
+
+            <p id="mensagemBusca" class="mensagem-busca"></p>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>

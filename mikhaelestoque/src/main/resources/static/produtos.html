@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produtos - Mikhael Estoque Expedition</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="sistema-container">
+
+    <aside class="menu-lateral">
+        <div class="menu-marca">
+            <h2>MIKHAEL</h2>
+            <p>ESTOQUE EXPEDITION</p>
+        </div>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="clientes.html">Clientes</a>
+            <a href="produtos.html" class="ativo">Produtos</a>
+            <a href="estoque.html">Estoque</a>
+            <a href="movimentacoes.html">Movimentações</a>
+        </nav>
+
+        <a href="index.html" class="sair">Sair</a>
+    </aside>
+
+    <main class="conteudo">
+
+        <h1>Produtos</h1>
+
+        <section class="formulario-box">
+
+            <h2>Cadastrar produto</h2>
+
+            <form id="formProduto">
+
+                <div class="linha-form">
+
+                    <div class="campo">
+                        <label for="nomeProduto">Produto</label>
+                        <input type="text" id="nomeProduto">
+                    </div>
+
+                    <div class="campo">
+                        <label for="precoProduto">Preço</label>
+                        <input type="number" id="precoProduto" step="0.01">
+                    </div>
+
+                    <div class="campo">
+                        <label for="estoqueProduto">Quantidade</label>
+                        <input type="number" id="estoqueProduto">
+                    </div>
+
+                </div>
+
+                <p id="mensagemProduto" class="mensagem"></p>
+
+                <button type="submit" class="botao-padrao">Salvar</button>
+
+            </form>
+
+        </section>
+
+        <section class="secao-tabela">
+
+            <h2>Lista de produtos</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Produto</th>
+                        <th>Preço</th>
+                        <th>Estoque</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tabelaProdutos">
+                    <tr>
+                        <td>Produto A</td>
+                        <td>R$ 10,00</td>
+                        <td>50</td>
+                    </tr>
+                    <tr>
+                        <td>Produto B</td>
+                        <td>R$ 20,00</td>
+                        <td>30</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
