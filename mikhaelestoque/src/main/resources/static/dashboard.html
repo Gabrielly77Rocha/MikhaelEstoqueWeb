@@ -33,22 +33,22 @@
 
         <section class="cards">
             <div class="card">
-                <strong>25</strong>
+                <strong id="totalClientes">0</strong>
                 <span>Clientes</span>
             </div>
 
             <div class="card">
-                <strong>150</strong>
+                <strong id="totalProdutos">0</strong>
                 <span>Produtos</span>
             </div>
 
             <div class="card">
-                <strong>320</strong>
+                <strong id="totalEstoque">0</strong>
                 <span>Itens em Estoque</span>
             </div>
 
             <div class="card">
-                <strong>78</strong>
+                <strong id="totalMovimentacoes">0</strong>
                 <span>Movimentações</span>
             </div>
         </section>
@@ -65,23 +65,9 @@
                     </tr>
                 </thead>
 
-                <tbody>
+                <tbody id="tabelaMovimentacoes">
                     <tr>
-                        <td>Saída</td>
-                        <td>Produto A</td>
-                        <td>10</td>
-                    </tr>
-
-                    <tr>
-                        <td>Entrada</td>
-                        <td>Produto B</td>
-                        <td>20</td>
-                    </tr>
-
-                    <tr>
-                        <td>Saída</td>
-                        <td>Produto C</td>
-                        <td>5</td>
+                        <td colspan="3">Carregando...</td>
                     </tr>
                 </tbody>
             </table>
@@ -91,6 +77,80 @@
 
 </div>
 
-<script src="js/script.js"></script>
+<script>
+    async function carregarDashboard() {
+        try {
+            const [clientesResponse, produtosResponse, movimentacoesResponse] =
+                    await Promise.all([
+                        fetch('/api/clientes'),
+                        fetch('/api/produtos'),
+                        fetch('/api/movimentacoes')
+                    ]);
+
+            const clientes = await clientesResponse.json();
+            const produtos = await produtosResponse.json();
+            const movimentacoes = await movimentacoesResponse.json();
+
+            document.getElementById('totalClientes').textContent =
+                    clientes.length;
+
+            document.getElementById('totalProdutos').textContent =
+                    produtos.length;
+
+            const totalEstoque = produtos.reduce(
+                    (total, produto) =>
+                        total + (produto.quantidadeEstoque || 0),
+                    0
+            );
+
+            document.getElementById('totalEstoque').textContent =
+                    totalEstoque;
+
+            document.getElementById('totalMovimentacoes').textContent =
+                    movimentacoes.length;
+
+            const tabela =
+                    document.getElementById('tabelaMovimentacoes');
+
+            tabela.innerHTML = '';
+
+            const ultimasMovimentacoes =
+                    movimentacoes.slice(0, 5);
+
+            if (ultimasMovimentacoes.length === 0) {
+                tabela.innerHTML = `
+                    <tr>
+                        <td colspan="3">
+                            Nenhuma movimentação registrada.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            ultimasMovimentacoes.forEach(movimentacao => {
+
+                const linha = document.createElement('tr');
+
+                linha.innerHTML = `
+                    <td>${movimentacao.tipo}</td>
+                    <td>${movimentacao.nomeProduto || movimentacao.produto || '-'}</td>
+                    <td>${movimentacao.quantidade}</td>
+                `;
+
+                tabela.appendChild(linha);
+            });
+
+        } catch (erro) {
+            console.error(
+                    'Erro ao carregar dashboard:',
+                    erro
+            );
+        }
+    }
+
+    carregarDashboard();
+</script>
+
 </body>
 </html>
